@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Для Юры ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+overflow:hidden;
+transition:0.3s;
+text-align:center;
+}
+
+h1{
+color:white;
+font-size:28px;
+margin-bottom:30px;
+}
+
+button{
+padding:15px 30px;
+font-size:18px;
+margin:10px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+transition:0.3s;
+position:relative;
+}
+
+.yes{
+background:#4CAF50;
+color:white;
+}
+
+.no{
+background:#f44336;
+color:white;
+position:absolute;
+}
+
+.photo,.cat{
+width:220px;
+border-radius:20px;
+margin-top:15px;
+}
+
+.hearts{
+position:fixed;
+color:pink;
+font-size:20px;
+animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10px);}
+100%{transform:translateY(100vh);}
+}
+
+.shake{
+animation:shake 0.4s;
+}
+
+@keyframes shake{
+0%{transform:translate(0);}
+25%{transform:translate(-10px);}
+50%{transform:translate(10px);}
+75%{transform:translate(-10px);}
+100%{transform:translate(0);}
+}
+
+.warning{
+position:fixed;
+top:20%;
+font-size:40px;
+color:white;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div id="game">
+<h1 id="question">Ты защитник моей жизни?</h1>
+<button class="yes" id="yesBtn">Да</button>
+<button class="no" id="noBtn">Нет</button>
+</div>
+
+<div id="result" style="display:none;">
+<h1>Люблю тебя, Юра, герой моей жизни ❤️</h1>
+<img src="https://i.postimg.cc/Kzjm5Ts7/IMG-1417.jpg" class="photo">
+<img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" class="cat">
+</div>
+
+<audio id="music">
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let stage=1;
+const yes=document.getElementById("yesBtn");
+const no=document.getElementById("noBtn");
+const question=document.getElementById("question");
+
+function dramaticNoEffect(){
+document.body.style.background="red";
+document.body.classList.add("shake");
+
+const warning=document.createElement("div");
+warning.className="warning";
+warning.innerText="ЭЙ 😡";
+document.body.appendChild(warning);
+
+setTimeout(()=>{
+document.body.style.background="linear-gradient(135deg,#ff9a9e,#fad0c4)";
+document.body.classList.remove("shake");
+warning.remove();
+},500);
+}
+
+function runaway(btn){
+let scale=1;
+
+btn.onmouseover=()=>{
+btn.style.left=Math.random()*(window.innerWidth-100)+"px";
+btn.style.top=Math.random()*(window.innerHeight-50)+"px";
+scale-=0.1;
+if(scale>0.2){
+btn.style.transform="scale("+scale+")";
+}
+};
+
+btn.onclick=dramaticNoEffect;
+}
+
+function grow(btn){
+let scale=1;
+btn.onmouseover=()=>{
+scale+=0.05;
+btn.style.transform="scale("+scale+")";
+};
+}
+
+runaway(no);
+grow(yes);
+
+yes.onclick=()=>{
+
+if(stage===1){
+question.innerText="Кто мой герой?";
+yes.innerText="Я";
+no.innerText="Отстань";
+stage=2;
+}
+else if(stage===2){
+question.innerText="Ты согласен защищать меня всю жизнь?";
+yes.innerText="Да";
+no.innerText="Нет";
+stage=3;
+}
+else if(stage===3){
+
+document.getElementById("game").style.display="none";
+document.getElementById("result").style.display="flex";
+
+document.body.style.background="linear-gradient(135deg,#ff758c,#ff7eb3)";
+
+document.getElementById("music").play();
+
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.className="hearts";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+10+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),3000);
+},300);
+
+}
+};
+</script>
+
+</body>
+</html>
